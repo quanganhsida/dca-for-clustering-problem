@@ -4,5 +4,9 @@ def get_args():
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--scenario", type=str, default="main",)
+    parser.add_argument("--instance_file", type=str, default="../data/instance/toy.json",)
+    parser.add_argument("--solver", type=str, default="kmeans", choices=["kmeans", "dca1", "dca2"],)
+    parser.add_argument("--seed", type=int, default=0,)
+    parser.add_argument("--epsilon", type=float, default=1e-6,)
 
     return parser.parse_args()
