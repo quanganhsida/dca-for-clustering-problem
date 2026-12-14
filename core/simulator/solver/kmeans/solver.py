@@ -11,3 +11,31 @@ def init_X(env, seed):
 def kmeans_step(env, X):
 #     (t2) S(a^i) := argmin_l ||X_l - a^i||^2, assign a^i to pi_S(a^i).
 #     (t3) X_l := Z_l, the centroid of pi_l.
+    S = env.sq_distances(X).argmin(axis=1)
+    Z = X.copy()
+    for l in range(env.k):
+        pi_l = env.A[S == l] # Assign a^i to pi_S(a^i)
+        if len(pi_l) > 0:
+            Z[l] = pi_l.mean(axis=0)
+    return Z
+
+def solve_kmeans(env,seed):
+    X = init_X(env, seed)
+    n_iter = 0
+
+    start_time - perf_counter()
+    while True:
+        Z = kmeans_step(env, X)
+        n_iter += 1
+        if np.array_equal(Z, X):
+            break
+        X = Z
+    running_time = perf_counter() - start_time
+
+    print("[SOLUTION] K-means")
+    print(f"    Iter         : {n_iter}")
+    print(f"    objective F  : {env.objective(X)}")
+    print(f"    running_time : {running_time:.4f} seconds")
+    print(f"    X            :\n{X}")
+
+    return X
