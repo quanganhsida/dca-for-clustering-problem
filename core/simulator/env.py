@@ -16,8 +16,6 @@ class Environment:
         self.name = self.instance["name"]
         self.k = self.instance["k"]
         self.A = np.array(self.instance["A"], dtype=float)
-        self._check_instance()
-
         self.m, self.n = self.A.shape
 
     def _load_instance(self):
@@ -26,10 +24,3 @@ class Environment:
 
         with self.instance_path.open("r", encoding="utf-8") as f:
             return json.load(f)
-
-    def _check_instance(self):
-        if self.A.ndim != 2 or self.A.shape[0] == 0 or self.A.shape[1] == 0:
-            raise ValueError(f"A must be a non-empty m x n matrix, got shape {self.A.shape}.")
-
-        if not 1 <= self.k <= self.A.shape[0]:
-            raise ValueError(f"k must satisfy 1 <= k <= m, got k = {self.k}, m = {self.A.shape[0]}.")
