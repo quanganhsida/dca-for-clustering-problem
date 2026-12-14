@@ -1,13 +1,41 @@
-#Python
+# Python cache
 __pycache__/
-*.pyc/
-.ipynb_checkpoints/
-*.gitignore/
-*.swp/
-*.swo/
-.env*
+*.py[cod]
+*.pyo
 
-#venv
-venv/
+# Virtual environments
 .venv/
-env/
+venv/
+venv*/
+.env
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+
+# Raw datasets and compressed files
+# data/raw/
+*.tar.gz
+*.zip
+*.7z
+*.rar
+
+# Generated outputs
+# data/solution/*
+# data/log/*
+# data/figure/*
+
+# Large/generated Orange instances
+
+# PDF outputs
+# *.pdf
+
+# Local config/secrets
+*.key
+*.pem
+.env*
