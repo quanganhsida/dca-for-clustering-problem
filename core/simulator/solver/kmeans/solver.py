@@ -23,7 +23,7 @@ def solve_kmeans(env,seed):
     X = init_X(env, seed)
     n_iter = 0
 
-    start_time - perf_counter()
+    start_time = perf_counter()
     while True:
         Z = kmeans_step(env, X)
         n_iter += 1
