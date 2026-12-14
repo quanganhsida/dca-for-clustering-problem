@@ -1,8 +1,4 @@
-from simulator.env import Environment
-
-from simulator.solver.kmeans.solver import solve_kmeans
-from simulator.solver.dca1.solver import solve_dca1
-from simulator.solver.dca2.solver import solve_dca2
+from simulator import Environment, solve_dca1, solve_dca2, solve_kmeans
 
 def main(args):
     env = Environment(args.instance_file)
