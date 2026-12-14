@@ -1,8 +1,9 @@
 #Python
 __pycache__/
-*.pyc
+*.pyc/
 .ipynb_checkpoints/
-*.gitignore
+*.gitignore/
+.py.swp/
 
 #venv
 venv/
