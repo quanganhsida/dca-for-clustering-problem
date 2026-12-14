@@ -24,3 +24,11 @@ class Environment:
 
         with self.instance_path.open("r", encoding="utf-8") as f:
             return json.load(f)
+
+    def sq_distances(self, X):
+#         D[i, l] = ||X_l - a_i||^2
+        return ((self.A[:, None, :] - X[None, :, :]) ** 2).sum(axis=2)
+
+    def objective(self, X):
+#         F(X) = sum_{i=1,...,m} min{l=1,...,k} ||X_l - a_i||^2
+        return self.sq_distances(X).min(axis=1).sum()
