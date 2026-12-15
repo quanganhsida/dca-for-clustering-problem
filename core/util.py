@@ -9,6 +9,7 @@ def get_args():
     parser.add_argument("--seed", type=int, default=0,)
     parser.add_argument("--epsilon", type=float, default=1e-6,)
     parser.add_argument("--q", type=int, default=2,)
+    parser.add_argument("--solution_dir", type=str, default="../data/solution",)
 
     return parser.parse_args()
 
@@ -16,5 +17,15 @@ def get_prepare_args():
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--dataset", type=str, default="iris", choices=["iris"])
+
+    return parser.parse_args()
+
+def get_compare_args():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("--instance_file", type=str, default="../data/instance/iris.json",)
+    parser.add_argument("--solution_dir", type=str, default="../data/solution",)
+    parser.add_argument("--seed", type=int, default=0,)
+    parser.add_argument("--comparison_dir", type=str, default="../data/comparison",)
 
     return parser.parse_args()

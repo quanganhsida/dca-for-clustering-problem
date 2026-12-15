@@ -32,22 +32,28 @@ def kmdca(env, X, q):
 #     (t1)    one DCA step (3.18)-(3.19), computed by (5.1),
 #     (t2)-(t3) one k-means step: assign a^i to pi_S(a^i), X_l := Z_l.
 #     Output: X^(q), used as X^(0) of the main DCA.
+    history = []
     for t in range(q):
         X = dca_step(env, X)    #(t1)
         X = kmeans_step(env, X) #(t2)
-    return X
+        history.append(env.objective(X))
+    return X, history
 
 def solve_dca2(env, seed, epsilon, q):
+    X = init_X(env, seed)
+    history = [env.objective(X)]
+
     start_time = perf_counter()
+    X, kmdca_history = kmdca(env, X, q)
+    history += kmdca_history
 
-    X = kmdca(env, init_X(env, seed), q)
-    F = env.objective(X)
+    F = history[-1]
     p = 0
-
     while True:
         X_next = dca_step(env, X)
         F_next = env.objective(X_next)
         p += 1
+        history.append(F_next)
 
         stop = (
                 np.linalg.norm(X_next - X) <= epsilon * (np.linalg.norm(X) + 1)
@@ -67,4 +73,15 @@ def solve_dca2(env, seed, epsilon, q):
     print(f"    Running time: {running_time:.4f} seconds")
     print(f"    X           :\n{X}")
 
-    return X
+    return {
+        "instance": env.name,
+        "solver": "dca2",
+        "seed": seed,
+        "epsilon": epsilon,
+        "q": q,
+        "iter": p,
+        "objective": float(F),
+        "running_time": running_time,
+        "history": [float(v) for v in history],
+        "X": X.tolist(),
+    }

@@ -19,6 +19,7 @@ def dca_step(env, X):
 def solve_dca1(env, seed, epsilon):
     X = init_X(env, seed)
     F = env.objective(X)
+    history = [F]
     p = 0
 
     start_time = perf_counter()
@@ -26,6 +27,7 @@ def solve_dca1(env, seed, epsilon):
         X_next = dca_step(env, X)
         F_next = env.objective(X_next)
         p += 1
+        history.append(F_next)
 
         stop = (
                 np.linalg.norm(X_next - X) <= epsilon * (np.linalg.norm(X) + 1)
@@ -42,4 +44,14 @@ def solve_dca1(env, seed, epsilon):
     print(f"    Running_time       : {running_time:.4f} seconds")
     print(f"    X                  :\n{X}")
 
-    return X
+    return {
+        "instance": env.name,
+        "solver": "dca1",
+        "seed": seed,
+        "epsilon": epsilon,
+        "iter": p,
+        "objective": float(F),
+        "running_time": running_time,
+        "history": [float(v) for v in history],
+        "X": X.tolist(),
+    }

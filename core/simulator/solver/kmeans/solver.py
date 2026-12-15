@@ -45,7 +45,7 @@ def solve_kmeans(env,seed):
         "solver": "kmeans",
         "seed": seed,
         "iter": n_iter,
-        objective: float(history[-1]),
+        "objective": float(history[-1]),
         "running_time": running_time,
         "history": [float(F) for F in history],
         "X": X.tolist(),
