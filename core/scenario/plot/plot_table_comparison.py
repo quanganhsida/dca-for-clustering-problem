@@ -74,7 +74,7 @@ def plot_table(rows, output_path):
         ax.plot([x0, x1], [y, y], color="black", linewidth=lw)
  
     names = ", ".join(row["data"].upper() for row in rows)
-    caption = (r"$\bf{Table}$  The performance of $\bf{DCA1}$ and $\bf{DCA2}$ and $\bf{K}$-$\bf{means}$"
+    caption = (r"$\bf{Table:}$  The performance of $\bf{DCA1}$ and $\bf{DCA2}$ and $\bf{K}$-$\bf{means}$"
                f" for {names}")
     ax.text(margin, y_caption, caption, ha="left", va="baseline", fontsize=9)
     rule(margin, width - margin, y_top, 0.8)
