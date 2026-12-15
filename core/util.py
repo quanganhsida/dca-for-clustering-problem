@@ -11,3 +11,10 @@ def get_args():
     parser.add_argument("--q", type=int, default=2,)
 
     return parser.parse_args()
+
+def get_prepare_args():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("--dataset", type=str, default="iris", choices=["iris"])
+
+    return parser.parse_args()
