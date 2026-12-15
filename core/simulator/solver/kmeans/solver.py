@@ -21,12 +21,14 @@ def kmeans_step(env, X):
 
 def solve_kmeans(env,seed):
     X = init_X(env, seed)
+    history = [env.objective(X)]
     n_iter = 0
 
     start_time = perf_counter()
     while True:
         Z = kmeans_step(env, X)
         n_iter += 1
+        history.append(env.objective(Z))
         if np.array_equal(Z, X):
             break
         X = Z
@@ -38,4 +40,13 @@ def solve_kmeans(env,seed):
     print(f"    running_time : {running_time:.4f} seconds")
     print(f"    X            :\n{X}")
 
-    return X
+    return {
+        "instance": env.name,
+        "solver": "kmeans",
+        "seed": seed,
+        "iter": n_iter,
+        objective: float(history[-1]),
+        "running_time": running_time,
+        "history": [float(F) for F in history],
+        "X": X.tolist(),
+    }
