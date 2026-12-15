@@ -22,7 +22,7 @@ def build_row(env, solutions):
         sol = solutions[solver]
         row[f"{solver}_iter"] = sol["iter"]
         row[f"{solver}_cpu"] = round(sol["running_time"], 4)
-        row[f"{solver}_objval"] = round(sol["objective"], 2)
+        row[f"{solver}_objval"] = round(sol["objective"], 5)
     return row
 
 def print_table(env, solutions, seed):

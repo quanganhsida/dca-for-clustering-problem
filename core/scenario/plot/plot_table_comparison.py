@@ -22,7 +22,7 @@ def format_cell(key, value):
     if key.endswith("_cpu"):
         return f"{float(value):.4f}"
     if key.endswith("_objval"):
-        return f"{float(value):.2f}"
+        return f"{float(value):.5f}"
     return value
  
 def plot_table(rows, output_path):
