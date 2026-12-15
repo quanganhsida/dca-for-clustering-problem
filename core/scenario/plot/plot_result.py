@@ -88,10 +88,10 @@ def plot_clusters(env, solution_dir, seed, output_path):
         order = np.argsort(X2[:, 0])
         for c, l in enumerate(order):
             ax.scatter(A2[S == l, 0], A2[S == l, 1], s=28, color=CLUSTER_COLORS[c], marker=CLUSTER_MARKERS[c],
-                       edgecolors="white", linewidths=0.5, label=f"cluster {c + 1}")
+                       edgecolors="white", linewidths=0.5, label=f"Cluster {c + 1}")
         for c, l in enumerate(order):
             ax.scatter(X2[l, 0], X2[l, 1], s=170, color=CLUSTER_COLORS[c], marker="X",
-                       edgecolors="#191919", linewidths=1.2, label="centroid" if c == 0 else None)
+                       edgecolors="#191919", linewidths=1.2, label="Centroid" if c == 0 else None)
 
         ax.set_title(f"{LABELS[solver]}  (F = {sol['objective']:.2f})")
         ax.set_xlabel(axis_labels[0])
