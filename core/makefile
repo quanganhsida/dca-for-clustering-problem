@@ -52,6 +52,13 @@ compare-iris:
 
 # =============================================================================================================================================
 
+plot-iris-table:
+	python3 -m scenario.plot.plot_table_comparison \
+		--table_csv=/data/comparison/comparison_table.csv
+		--table_csv=/data/figure/iris/comparison_table.pdf
+
+# =============================================================================================================================================
+
 plot-iris-convergence:
 	python3 -m scenario.plot.plot_result \
 		--instance_file=../data/instance/iris.json \

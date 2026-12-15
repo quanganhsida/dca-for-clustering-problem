@@ -40,3 +40,11 @@ def get_plot_args():
     parser.add_argument("--figure_dir", type=str, default="../data/figure",)
 
     return parser.parse_args()
+
+def get_plot_table_args():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("--table_csv", type=str, default="../data/comparison/comparison_table.csv",)
+    parser.add_argument("--figure_file", type=str, default="../data/figure/iris/comparison_table.pdf",)
+
+    return parser.parse_args()

@@ -55,7 +55,7 @@ def main():
     print_table(env, solutions, args.seed)
 
     row = build_row(env, solutions)
-    save_table(row, Path(args.comparison_dir) / f"{env.name}_seed{args.seed}_table.csv")
+    save_table(row, Path(args.comparison_dir) / f"comparison_table.csv")
 
 if __name__ == "__main__":
     main()
