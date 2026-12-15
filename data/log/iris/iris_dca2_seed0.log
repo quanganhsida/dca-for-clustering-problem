@@ -1,0 +1,16 @@
+[INFO] Instance loaded
+    name     : iris
+    m        : 150
+    n        : 4
+    k        : 3
+    solver   : dca2
+[SOLUTION] DCA2
+    q           : 2
+    Iter        : 18
+    Objective F : 78.85150721637373
+    Running time: 0.0041 seconds
+    X           :
+[[5.00600034 3.42793775 1.46210037 0.24604443]
+ [5.90162789 2.74839087 4.39357129 1.43387515]
+ [6.85059061 3.07398176 5.74298898 2.07175319]]
+[OK] Solution saved to: ../data/solution/iris/iris_dca2_seed0.json

@@ -1,0 +1,15 @@
+[INFO] Instance loaded
+    name     : iris
+    m        : 150
+    n        : 4
+    k        : 3
+    solver   : kmeans
+[SOLUTION] K-means
+    Iter         : 6
+    objective F  : 78.85144142614601
+    running_time : 0.0035 seconds
+    X            :
+[[5.006      3.428      1.462      0.246     ]
+ [5.9016129  2.7483871  4.39354839 1.43387097]
+ [6.85       3.07368421 5.74210526 2.07105263]]
+[OK] Solution saved to: ../data/solution/iris/iris_kmeans_seed0.json
