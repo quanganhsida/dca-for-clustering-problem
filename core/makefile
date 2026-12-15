@@ -79,4 +79,4 @@ plot-iris-clusters:
 
 # =============================================================================================================================================
 
-run-iris: prepare-iris solve-iris-kmeans solve-iris-dca1 solve-iris-dca2 compare-iris plot-iris-convergence plot-iris-clusters
+run-iris: prepare-iris solve-iris-kmeans solve-iris-dca1 solve-iris-dca2 compare-iris plot-iris-table plot-iris-convergence plot-iris-clusters
