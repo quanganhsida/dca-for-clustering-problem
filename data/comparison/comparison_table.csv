@@ -1,2 +1,2 @@
 data,m,n,k,kmeans_iter,kmeans_cpu,kmeans_objval,dca1_iter,dca1_cpu,dca1_objval,dca2_iter,dca2_cpu,dca2_objval
-iris,150,4,3,6,0.0005,78.85,26,0.0043,78.85,18,0.0012,78.85
+iris,150,4,3,6,0.0005,78.85,26,0.0013,78.85,18,0.001,78.85
