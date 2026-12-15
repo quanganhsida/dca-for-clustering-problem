@@ -62,4 +62,14 @@ plot-iris-convergence:
 
 # =============================================================================================================================================
 
-run-iris: prepare-iris solve-iris-kmeans solve-iris-dca1 solve-iris-dca2 compare-iris plot-iris-convergence
+plot-iris-clusters:
+	python3 -m scenario.plot.plot_result \
+		--instance_file=../data/instance/iris.json \
+		--solution_dir=../data/solution \
+		--seed=0 \
+		--plot_type=clusters \
+		--figure_dir=../data/figure
+
+# =============================================================================================================================================
+
+run-iris: prepare-iris solve-iris-kmeans solve-iris-dca1 solve-iris-dca2 compare-iris plot-iris-convergence plot-iris-clusters
