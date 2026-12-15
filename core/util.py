@@ -29,3 +29,14 @@ def get_compare_args():
     parser.add_argument("--comparison_dir", type=str, default="../data/comparison",)
 
     return parser.parse_args()
+
+def get_plot_args():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("--instance_file", type=str, default="../data/instance/iris.json",)
+    parser.add_argument("--solution_dir", type=str, default="../data/solution",)
+    parser.add_argument("--seed", type=int, default=0,)
+    parser.add_argument("--plot_type", type=str, default="convergence", choices=["convergence"],)
+    parser.add_argument("--figure_dir", type=str, default="../data/figure",)
+
+    return parser.parse_args()

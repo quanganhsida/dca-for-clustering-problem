@@ -26,7 +26,7 @@ def build_row(env, solutions):
     return row
 
 def print_table(env, solutions, seed):
-    print(f"[TABLE] {env.name} (m = {env.m}, n = {env.n}, k = {env.k}, seed = {seed})")
+    print(f"[TABLE] {env.name} (m = {env.m}, n = {env.n}, k = {env.k})")
     print(f"    {'solver':<8}{'Iter':>6}{'CPU (s)':>10}{'ObjVal':>12}")
     for solver in SOLVERS:
         sol = solutions[solver]

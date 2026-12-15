@@ -1,0 +1,69 @@
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+
+from simulator import Environment
+from util import get_plot_args
+
+SOLVERS = ["kmeans", "dca1", "dca2"]
+LABELS = {"kmeans": "K-means", "dca1": "DCA1", "dca2": "DCA2"}
+COLORS = {"kmeans": "#257de0", "dca1": "#f47230", "dca2": "#00b894"}
+MARKERS = {"kmeans": "o", "dca1": "s", "dca2": "^"}
+
+def load_solution(solution_dir, name, solver, seed):
+    path = Path(solution_dir) / name / f"{name}_{solver}_seed{seed}.json"
+    if not path.exists():
+        raise FileNotFoundError(f"Solution file not found: {path}")
+
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+def save_figure(fig, output_path):
+    output_file = Path(output_path)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_file, bbox_inches="tight")
+    plt.close(fig)
+
+    print(f"[OK] Figure saved to: {output_file}")
+
+def plot_convergence(env, solution_dir, seed, output_path):
+    """
+    F(X^(p)) along the iterations p of the three solvers, all started from the same X^(0).
+    For DCA2, the first q steps are the rounds of procedure KMDCA.
+    """
+    fig, ax = plt.subplots(figsize=(6.5, 4))
+
+    for solver in SOLVERS:
+        sol = load_solution(solution_dir, env.name, solver, seed)
+        history = sol["history"]
+        ax.plot(range(len(history)), history, color=COLORS[solver], linewidth=2,
+                marker=MARKERS[solver], markersize=5, label=LABELS[solver])
+
+        if solver == "dca2":
+            q = sol["q"]
+            ax.axvline(q, color="#666666", linestyle="--", linewidth=1)
+            ax.text(q + 0.3, ax.get_ylim()[1] * 0.95, f"end of KMDCA (q = {q})",
+                    color="#666666", fontsize=9, va="top")
+
+    ax.set_xlabel("iteration p")
+    ax.set_ylabel(r"$F(X^{(p)})$")
+    ax.set_title(f"{env.name}: convergence from the same $X^{{(0)}}$ (seed = {seed})")
+    ax.grid(color="#dddddd", linewidth=0.8)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False)
+
+    save_figure(fig, output_path)
+
+def main():
+    args = get_plot_args()
+    env = Environment(args.instance_file)
+
+    if args.plot_type == "convergence":
+        output_path = Path(args.figure_dir) / env.name / f"{env.name}_convergence.pdf"
+        plot_convergence(env, args.solution_dir, args.seed, output_path)
+    else:
+        raise ValueError(f"Unknown plot type: {args.plot_type}")
+
+if __name__ == "__main__":
+    main()
