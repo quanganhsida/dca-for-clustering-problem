@@ -32,7 +32,7 @@ def prepare_iris(raw_path="../data/raw/iris/bezdekIris.data", output_path="../da
 
     instance = {
         "name": "iris",
-        "k": len(class_names},
+        "k": len(class_names),
         "A": A,
         "labels": labels,
     }
