@@ -42,23 +42,6 @@ solve-iris-dca2:
 
 # =============================================================================================================================================
 
-compare-iris:
-	mkdir -p ../data/log/iris/
-	python3 -m scenario.compare.compare_solutions \
-		--instance_file=../data/instance/iris.json \
-		--solution_dir=../data/solution \
-		--seed=0 \
-		--comparison_dir=../data/comparison
-
-# =============================================================================================================================================
-
-plot-iris-table:
-	python3 -m scenario.plot.plot_table_comparison \
-		--table_csv=../data/comparison/comparison_table.csv
-		--table_csv=../data/figure/iris/comparison_table.pdf
-
-# =============================================================================================================================================
-
 plot-iris-convergence:
 	python3 -m scenario.plot.plot_result \
 		--instance_file=../data/instance/iris.json \
@@ -79,7 +62,7 @@ plot-iris-clusters:
 
 # =============================================================================================================================================
 
-run-iris: prepare-iris solve-iris-kmeans solve-iris-dca1 solve-iris-dca2 compare-iris plot-iris-table plot-iris-convergence plot-iris-clusters
+run-iris: prepare-iris solve-iris-kmeans solve-iris-dca1 solve-iris-dca2 plot-iris-convergence plot-iris-clusters
 
 # =============================================================================================================================================
 
@@ -203,7 +186,28 @@ plot-adn-clusters:
 		--plot_type=clusters \
 		--figure_dir=../data/figure
 
-
 # =============================================================================================================================================
 
 run-adn: prepare-adn solve-adn-kmeans solve-adn-dca1 solve-adn-dca2 plot-adn-convergence plot-adn-clusters
+
+# =============================================================================================================================================
+
+compare:
+	mkdir -p ../data/comparison
+	python3 -m scenario.compare.compare_solutions \
+		--instance_dir=../data/instance \
+		--datasets iris vote adn \
+		--solution_dir=../data/solution \
+		--seed=0 \
+		--comparison_dir=../data/comparison
+
+# =============================================================================================================================================
+
+plot-table:
+	python3 -m scenario.plot.plot_table_comparison \
+		--table_csv=../data/comparison/comparison_table.csv \
+		--figure_file=../data/figure/comparison_table.pdf
+
+# =============================================================================================================================================
+
+run-all: run-iris run-vote run-adn compare plot-table

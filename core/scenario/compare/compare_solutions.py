@@ -25,37 +25,40 @@ def build_row(env, solutions):
         row[f"{solver}_objval"] = round(sol["objective"], 5)
     return row
 
-def print_table(env, solutions, seed):
+def print_table(env, solutions):
     print(f"[TABLE] {env.name} (m = {env.m}, n = {env.n}, k = {env.k})")
-    print(f"    {'solver':<8}{'Iter':>6}{'CPU (s)':>10}{'ObjVal':>12}")
+    print(f"    {'solver':<8}{'Iter':>6}{'CPU (s)':>10}{'ObjVal':>14}")
     for solver in SOLVERS:
         sol = solutions[solver]
-        print(f"    {solver:<8}{sol['iter']:>6}{sol['running_time']:>10.4f}{sol['objective']:>12.2f}")
+        print(f"    {solver:<8}{sol['iter']:>6}{sol['running_time']:>10.4f}{sol['objective']:>14.5f}")
 
-def save_table(row, output_path):
+def save_table(rows, output_path):
     output_file = Path(output_path)
     output_file.parent.mkdir(parents=True, exist_ok=True)
 
     with output_file.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(row.keys()))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
-        writer.writerow(row)
+        writer.writerows(rows)
 
     print(f"[OK] Table saved to: {output_file}")
 
 def main():
     args = get_compare_args()
-    env = Environment(args.instance_file)
 
-    solutions = {
-        solver: load_solution(args.solution_dir, env.name, solver, args.seed)
-        for solver in SOLVERS
-    }
+    rows = []
+    for dataset in args.datasets:
+        env = Environment(Path(args.instance_dir) / f"{dataset}.json")
 
-    print_table(env, solutions, args.seed)
+        solutions = {
+            solver: load_solution(args.solution_dir, env.name, solver, args.seed)
+            for solver in SOLVERS
+        }
 
-    row = build_row(env, solutions)
-    save_table(row, Path(args.comparison_dir) / f"comparison_table.csv")
+        print_table(env, solutions)
+        rows.append(build_row(env, solutions))
+
+    save_table(rows, Path(args.comparison_dir) / "comparison_table.csv")
 
 if __name__ == "__main__":
     main()
