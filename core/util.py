@@ -16,7 +16,7 @@ def get_args():
 def get_prepare_args():
     parser = argparse.ArgumentParser()
 
-    parser.add_argument("--dataset", type=str, default="iris", choices=["iris"])
+    parser.add_argument("--dataset", type=str, default="iris", choices=["iris", "vote"],)
 
     return parser.parse_args()
 
