@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import numpy as np
+
 from util import get_prepare_args
 
 def save_instance(instance, output_path):
@@ -17,7 +19,7 @@ def disjunctive_table(rows, categories):
 #     Each categorical variable becomes len(categories) columns 0/1:
 #     y_ij = 1 if the value of the variable on row i is the category of column j.
     return np.array([
-        [1.0 if the value == c else 0.0 for value in row for c in categories]
+        [1.0 if value == c else 0.0 for value in row for c in categories]
         for row in rows
     ])
 
@@ -27,8 +29,8 @@ def chi2_transform(Y):
 #     The Euclidean distance between rows of Y' is the Chi-square metric between rows of Y.
 #     A column with y_+j = 0 is removed
     Y = Y[:, Y.sum(axis=0) > 0]
-    Y_i = Y.sum(axis=1, keepdims=True) # y_i+
-    Y_j = Y.sum(axis=0, keepdims=True) # y_+j
+    y_i = Y.sum(axis=1, keepdims=True) # y_i+
+    y_j = Y.sum(axis=0, keepdims=True) # y_+j
     return Y / (y_i * np.sqrt(y_j))
 
 def prepare_iris(raw_path="../data/raw/iris/bezdekIris.data", output_path="../data/instance/iris.json"):
