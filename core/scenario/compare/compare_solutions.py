@@ -48,7 +48,7 @@ def build_row(env, solutions):
 
 def print_table(env, solutions):
     print(f"[TABLE] {env.name} (m = {env.m}, n = {env.n}, k = {env.k})")
-    print(f"    {'solver':<8}{'Iter':>6}{'CPU (s)':>10}{'ObjVal':>14}{'PMO(%)':>10}")
+    print(f"    {'solver':<8}{'Iter':>6}{'CPU (s)':>10}{'ObjVal':>14}{'PMO (%)':>10}")
     for solver in SOLVERS:
         sol = solutions[solver]
         print(f"    {solver:<8}{sol['iter']:>6}{sol['running_time']:>10.4f}{sol['objective']:>14.5f}{pmo(env, sol['X']):>10.2f}")
