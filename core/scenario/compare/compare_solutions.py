@@ -31,7 +31,7 @@ def print_table(env, solutions):
     print(f"    {'solver':<8}{'Iter':>6}{'CPU (s)':>10}{'ObjVal':>14}{'PMO (%)':>10}")
     for solver in SOLVERS:
         sol = solutions[solver]
-        print(f"    {solver:<8}{sol['iter']:>6}{sol['running_time']:>10.4f}{sol['objective']:>14.5f}{env.pmo(sol["X"]):>10.2f}")
+        print(f"    {solver:<8}{sol['iter']:>6}{sol['running_time']:>10.4f}{sol['objective']:>14.5f}{env.pmo(sol['X']):>10.2f}")
 
 def save_table(rows, output_path):
     output_file = Path(output_path)
