@@ -23,7 +23,7 @@ def build_row(env, solutions):
         row[f"{solver}_iter"] = sol["iter"]
         row[f"{solver}_cpu"] = round(sol["running_time"], 4)
         row[f"{solver}_objval"] = round(sol["objective"], 5)
-        row[f"{solver}_pmo"] = round(pmo(env, sol["X"]), 2)
+        row[f"{solver}_pmo"] = round(env.pmo(sol["X"]), 2)
     return row
 
 def print_table(env, solutions):
@@ -31,7 +31,7 @@ def print_table(env, solutions):
     print(f"    {'solver':<8}{'Iter':>6}{'CPU (s)':>10}{'ObjVal':>14}{'PMO (%)':>10}")
     for solver in SOLVERS:
         sol = solutions[solver]
-        print(f"    {solver:<8}{sol['iter']:>6}{sol['running_time']:>10.4f}{sol['objective']:>14.5f}{pmo(env, sol['X']):>10.2f}")
+        print(f"    {solver:<8}{sol['iter']:>6}{sol['running_time']:>10.4f}{sol['objective']:>14.5f}{env.pmo(sol["X"]):>10.2f}")
 
 def save_table(rows, output_path):
     output_file = Path(output_path)
