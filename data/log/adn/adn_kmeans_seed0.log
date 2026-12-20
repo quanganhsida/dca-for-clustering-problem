@@ -4,10 +4,35 @@
     n        : 240
     k        : 3
     solver   : kmeans
+[ITER] p=   0 F= 0.09493640  sizes=[780, 958, 1437]  PMO=62.80
+[ITER] p=   1  F=0.04930214  moved=719  sizes=[827, 1056, 1292]  PMO=57.54
+[ITER] p=   2  F=0.04903892  moved=476  sizes=[875, 1047, 1253]  PMO=55.59
+[ITER] p=   3  F=0.04891020  moved=302  sizes=[957, 1008, 1210]  PMO=54.61
+[ITER] p=   4  F=0.04885931  moved=163  sizes=[1023, 984, 1168]  PMO=55.15
+[ITER] p=   5  F=0.04883438  moved=127  sizes=[1095, 962, 1118]  PMO=55.18
+[ITER] p=   6  F=0.04881229  moved=127  sizes=[1141, 962, 1072]  PMO=54.17
+[ITER] p=   7  F=0.04878428  moved=130  sizes=[1178, 968, 1029]  PMO=51.69
+[ITER] p=   8  F=0.04875904  moved=115  sizes=[1201, 994, 980]  PMO=49.17
+[ITER] p=   9  F=0.04873920  moved=101  sizes=[1213, 1024, 938]  PMO=46.96
+[ITER] p=  10  F=0.04872514  moved=78  sizes=[1202, 1045, 928]  PMO=44.98
+[ITER] p=  11  F=0.04871585  moved=73  sizes=[1196, 1063, 916]  PMO=43.02
+[ITER] p=  12  F=0.04870771  moved=57  sizes=[1195, 1080, 900]  PMO=41.57
+[ITER] p=  13  F=0.04870253  moved=48  sizes=[1212, 1083, 880]  PMO=40.54
+[ITER] p=  14  F=0.04869759  moved=33  sizes=[1216, 1089, 870]  PMO=39.56
+[ITER] p=  15  F=0.04869430  moved=31  sizes=[1229, 1092, 854]  PMO=38.87
+[ITER] p=  16  F=0.04869192  moved=31  sizes=[1231, 1096, 848]  PMO=38.36
+[ITER] p=  17  F=0.04869018  moved=10  sizes=[1233, 1099, 843]  PMO=38.05
+[ITER] p=  18  F=0.04868974  moved=8  sizes=[1234, 1098, 843]  PMO=37.95
+[ITER] p=  19  F=0.04868927  moved=10  sizes=[1234, 1101, 840]  PMO=37.67
+[ITER] p=  20  F=0.04868891  moved=5  sizes=[1237, 1101, 837]  PMO=37.54
+[ITER] p=  21  F=0.04868872  moved=6  sizes=[1237, 1103, 835]  PMO=37.42
+[ITER] p=  22  F=0.04868852  moved=2  sizes=[1235, 1104, 836]  PMO=37.39
+[ITER] p=  23  F=0.04868846  moved=0  sizes=[1235, 1104, 836]  PMO=37.39
+[ITER] p=  24  F=0.04868846  moved=0  sizes=[1235, 1104, 836]  PMO=37.39
 [SOLUTION] K-means
     Iter         : 24
     objective F  : 0.048688457238805743
-    running_time : 0.1404 seconds
+    running_time : 1.1161 seconds
     X            :
 [[1.37107968e-04 1.57575681e-04 1.76659518e-04 1.17378411e-04
   1.16828280e-04 1.64862193e-04 1.89655456e-04 1.18778069e-04
