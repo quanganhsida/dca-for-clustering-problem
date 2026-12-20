@@ -2,9 +2,6 @@ import csv
 import json
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import linear_sum_assignment
-
 from simulator import Environment
 from util import get_compare_args
 
