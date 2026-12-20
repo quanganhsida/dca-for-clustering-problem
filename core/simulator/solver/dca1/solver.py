@@ -21,6 +21,10 @@ def solve_dca1(env, seed, epsilon):
     F = env.objective(X)
     history = [F]
     p = 0
+    pmo = env.pmo(X)  # DEBUG
+    print(f"[ITER] p={0:4d}  F={F:.8f}"  # DEBUG
+          f"  sizes={np.bincount(env.sq_distances(X).argmin(axis=1), minlength=env.k).tolist()}"  # DEBUG
+          f"  PMO={'-' if pmo is None else f'{pmo:.2f}'}")  # DEBUG
 
     start_time = perf_counter()
     while True:
@@ -28,6 +32,13 @@ def solve_dca1(env, seed, epsilon):
         F_next = env.objective(X_next)
         p += 1
         history.append(F_next)
+        pmo = env.pmo(X_next)  # DEBUG
+        print(f"[ITER] p={p:4d}  F={F_next:.8f}"  # DEBUG
+              f"  |dF|={abs(F_next - F):.2e} (thr {epsilon * (abs(F) + 1):.2e})"  # DEBUG
+              f"  ||dX||={np.linalg.norm(X_next - X):.2e} (thr {epsilon * (np.linalg.norm(X) + 1):.2e})"  # DEBUG
+              f"  sizes={np.bincount(env.sq_distances(X_next).argmin(axis=1), minlength=env.k).tolist()}"  # DEBUG
+              f"  PMO={'-' if pmo is None else f'{pmo:.2f}'}"  # DEBUG
+              f"{'  F INCREASED' if F_next > F + 1e-12 else ''}")  # DEBUG
 
         stop = (
                 np.linalg.norm(X_next - X) <= epsilon * (np.linalg.norm(X) + 1)
