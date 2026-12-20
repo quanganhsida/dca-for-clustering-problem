@@ -18,23 +18,6 @@ def load_solution(solution_dir, name, solver, seed):
     with path.open("r", encoding="utf-8") as f:
         return json.load(f)
 
-def pmo(env, X):
-#     PMO: percentage of misclassified objects.
-#     (t2) S(a^i) = argmin_l ||X_l - a^i||^2 gives the cluster pi_{S(a^i)} of a^i
-#     N[l, c] = number of points of cluster pi_l whose true class is c
-    X = np.asarray(X, dtype =float)
-    S = env.sq_distances(X).argmin(axis=1)
-
-    n_classes = max(env.labels) + 1
-    N = np.zeros((env.k, n_classes), dtype=int)
-    for l, c in zip(S, env.labels):
-        N[l, c] += 1
-
-    rows, cols = linear_sum_assignment(N, maximize=True)
-    well_classified = N[rows, cols].sum()
-
-    return 100 * (env.m - well_classified) / env.m
-
 def build_row(env, solutions):
 #     Data, m, n, k, then Iter, CPU, ObjVal, PMO of each solver.
     row = {"data": env.name, "m": env.m, "n": env.n, "k": env.k}
