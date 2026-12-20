@@ -37,11 +37,19 @@ def kmdca(env, X, q):
         X = dca_step(env, X)    #(t1)
         X = kmeans_step(env, X) #(t2)
         history.append(env.objective(X))
+        pmo = env.pmo(X)  # DEBUG
+        print(f"[KMDCA] t={t + 1:3d}  F={history[-1]:.8f}"  # DEBUG
+              f"  sizes={np.bincount(env.sq_distances(X).argmin(axis=1), minlength=env.k).tolist()}"  # DEBUG
+              f"  PMO={'-' if pmo is None else f'{pmo:.2f}'}")  # DEBUG
     return X, history
 
 def solve_dca2(env, seed, epsilon, q):
     X = init_X(env, seed)
     history = [env.objective(X)]
+    pmo = env.pmo(X)  # DEBUG
+    print(f"[KMDCA] t={0:3d}  F={history[0]:.8f}"  # DEBUG
+          f"  sizes={np.bincount(env.sq_distances(X).argmin(axis=1), minlength=env.k).tolist()}"  # DEBUG
+          f"  PMO={'-' if pmo is None else f'{pmo:.2f}'}")  # DEBUG
 
     start_time = perf_counter()
     X, kmdca_history = kmdca(env, X, q)
@@ -54,6 +62,13 @@ def solve_dca2(env, seed, epsilon, q):
         F_next = env.objective(X_next)
         p += 1
         history.append(F_next)
+        pmo = env.pmo(X_next)  # DEBUG
+        print(f"[ITER] p={p:4d}  F={F_next:.8f}"  # DEBUG
+              f"  |dF|={abs(F_next - F):.2e} (thr {epsilon * (abs(F) + 1):.2e})"  # DEBUG
+              f"  ||dX||={np.linalg.norm(X_next - X):.2e} (thr {epsilon * (np.linalg.norm(X) + 1):.2e})"  # DEBUG
+              f"  sizes={np.bincount(env.sq_distances(X_next).argmin(axis=1), minlength=env.k).tolist()}"  # DEBUG
+              f"  PMO={'-' if pmo is None else f'{pmo:.2f}'}"  # DEBUG
+              f"{'  F INCREASED' if F_next > F + 1e-12 else ''}")  # DEBUG
 
         stop = (
                 np.linalg.norm(X_next - X) <= epsilon * (np.linalg.norm(X) + 1)
@@ -62,7 +77,7 @@ def solve_dca2(env, seed, epsilon, q):
         X, F = X_next, F_next
         if stop:
             break
-    
+
     running_time = perf_counter() - start_time
 
 
