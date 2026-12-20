@@ -23,12 +23,26 @@ def solve_kmeans(env,seed):
     X = init_X(env, seed)
     history = [env.objective(X)]
     n_iter = 0
+    S_prev = env.sq_distances(X).argmin(axis=1) # DEBUG
+    pmo = env.pmo(X) # DEBUG
+    print(
+        f"[ITER] p={0:4d} F={history[0]: .8f}" #DEBUG
+        f"  sizes={np.bincount(S_prev, minlength=env.k).tolist()}" #DEBUG
+        f"  PMO={'-' if pmo is None else f'{pmo:.2f}'}" #DEBUG
+    )
 
     start_time = perf_counter()
     while True:
         Z = kmeans_step(env, X)
         n_iter += 1
         history.append(env.objective(Z))
+        S = env.sq_distances(Z).argmin(axis=1) #DEBUG
+        pmo = env.pmo(Z) #DEBUG
+        print(f"[ITER] p={n_iter:4d}  F={history[-1]:.8f}  moved={int((S != S_prev).sum())}"  # DEBUG
+              f"  sizes={np.bincount(S, minlength=env.k).tolist()}"  # DEBUG
+              f"  PMO={'-' if pmo is None else f'{pmo:.2f}'}"  # DEBUG
+              f"{'  F INCREASED' if history[-1] > history[-2] + 1e-12 else ''}")  # DEBUG
+        S_prev = S  # DEBUG
         if np.array_equal(Z, X):
             break
         X = Z
