@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from simulator import Environment, solve_dca1, solve_dca2, solve_kmeans
+from simulator import Environment, solve_adca, solve_dca1, solve_dca2, solve_kmeans
 
 def save_solution(result, solution_dir):
     name = result["instance"]
