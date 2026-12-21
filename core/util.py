@@ -9,6 +9,7 @@ def get_args():
     parser.add_argument("--seed", type=int, default=0,)
     parser.add_argument("--epsilon", type=float, default=1e-6,)
     parser.add_argument("--q", type=int, default=2,)
+    parser.add_argument("--q_adca", type=int, default=5,)
     parser.add_argument("--solution_dir", type=str, default="../data/solution",)
 
     return parser.parse_args()

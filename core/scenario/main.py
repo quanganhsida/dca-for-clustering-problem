@@ -29,6 +29,8 @@ def main(args):
         result = solve_dca1(env, args.seed, args.epsilon)
     elif args.solver == "dca2":
         result = solve_dca2(env, args.seed, args.epsilon, args.q)
+    elif args.solver == "adca":
+        result = solve_adca(env, args.seed, args.epsilon, args.q_adca)
     else:
         raise ValueError(f"Unknown solver: {args.solver}")
 

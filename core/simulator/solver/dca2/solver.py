@@ -58,7 +58,8 @@ def solve_dca2(env, seed, epsilon, q):
         stop = (
                 np.linalg.norm(X_next - X) <= epsilon * (np.linalg.norm(X) + 1)
             or abs(F_next - F) <= epsilon * (abs(F) + 1)
-                )
+        )
+
         X, F = X_next, F_next
         if stop:
             break

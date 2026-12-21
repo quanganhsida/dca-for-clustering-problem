@@ -28,4 +28,52 @@ def solve_adca(env, seed, epsilon, q):
 
     start_time = perf_counter()
     while True:
-        t(p+1) = (1 + sqrt(1 + 4 t))
+#         t_(p+1) = (1 + sqrt(1 + 4 t_p^2)) / 2
+        t_next = (1 + np.sqrt(1 + 4 * t**2)) / 2
+
+#         Z^p = X^p + ((t_p - 1) / t_(p+1)) (X^p - X^(p-1))
+        Z = X + ((t - 1) / t_next) * (X - X_prev)
+
+#         V^p = Z^p if F(Z^p) <= max_{t=max{0,p-q},...,p} F(X^t) else V^p = X^p
+        if env.objective(Z) <= max(history[-(q+1):]):
+            V = Z
+        else:
+            V = X
+
+#         X^(p+1) = DCA step
+        X_next = dca_step(env, V)
+        F_next = env.objective(X_next)
+        p += 1
+        history.append(F_next)
+
+        stop = (
+                np.linalg.norm(X_next - X) <= epsilon * (np.linalg.norm(X) + 1)
+            or abs(F_next - F) <= epsilon * (abs(F) + 1)
+        )
+
+        X, F = X_next, F_next
+        if stop:
+            break
+
+    running_time = perf_counter() - start_time
+
+
+    print("[SOLUTION] ADCA")
+    print(f"    q           : {q}")
+    print(f"    Iter        : {p}")
+    print(f"    Objective F : {F}")
+    print(f"    Running time: {running_time:.4f} seconds")
+    print(f"    X           :\n{X}")
+
+    return {
+        "instance": env.name,
+        "solver": "adca",
+        "seed": seed,
+        "epsilon": epsilon,
+        "q": q,
+        "iter": p,
+        "objective": float(F),
+        "running_time": running_time,
+        "history": [float(v) for v in history],
+        "X": X.tolist(),
+    }
