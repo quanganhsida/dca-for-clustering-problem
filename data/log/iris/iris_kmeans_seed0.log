@@ -4,17 +4,11 @@
     n        : 4
     k        : 3
     solver   : kmeans
-[ITER] p=   0 F= 551.87000000  sizes=[90, 33, 27]  PMO=38.00
-[ITER] p=   1  F=185.86564081  moved=32  sizes=[60, 65, 25]  PMO=23.33
-[ITER] p=   2  F=95.01095462  moved=14  sizes=[53, 65, 32]  PMO=14.00
-[ITER] p=   3  F=81.48103759  moved=6  sizes=[50, 65, 35]  PMO=10.00
-[ITER] p=   4  F=79.19714264  moved=3  sizes=[50, 62, 38]  PMO=10.67
-[ITER] p=   5  F=78.85144143  moved=0  sizes=[50, 62, 38]  PMO=10.67
-[ITER] p=   6  F=78.85144143  moved=0  sizes=[50, 62, 38]  PMO=10.67
+
 [SOLUTION] K-means
     Iter         : 6
     objective F  : 78.85144142614601
-    running_time : 0.0034 seconds
+    running_time : 0.0028 seconds
     X            :
 [[5.006      3.428      1.462      0.246     ]
  [5.9016129  2.7483871  4.39354839 1.43387097]

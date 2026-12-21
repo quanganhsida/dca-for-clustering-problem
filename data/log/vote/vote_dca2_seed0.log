@@ -4,18 +4,11 @@
     n        : 48
     k        : 2
     solver   : dca2
-[KMDCA] t=  0  F=0.15830797  sizes=[190, 245]  PMO=23.45
-[KMDCA] t=  1  F=0.10018920  sizes=[189, 246]  PMO=13.10
-[KMDCA] t=  2  F=0.09985880  sizes=[195, 240]  PMO=12.64
-[ITER] p=   1  F=0.09985099  |dF|=7.81e-06 (thr 1.10e-06)  ||dX||=1.05e-04 (thr 1.02e-06)  sizes=[196, 239]  PMO=12.41
-[ITER] p=   2  F=0.09984533  |dF|=5.66e-06 (thr 1.10e-06)  ||dX||=9.30e-05 (thr 1.02e-06)  sizes=[196, 239]  PMO=12.41
-[ITER] p=   3  F=0.09984387  |dF|=1.46e-06 (thr 1.10e-06)  ||dX||=4.71e-05 (thr 1.02e-06)  sizes=[196, 239]  PMO=12.41
-[ITER] p=   4  F=0.09984348  |dF|=3.91e-07 (thr 1.10e-06)  ||dX||=2.43e-05 (thr 1.02e-06)  sizes=[196, 239]  PMO=12.41
 [SOLUTION] DCA2
     q           : 2
     Iter        : 4
     Objective F : 0.09984347989883985
-    Running time: 0.0114 seconds
+    Running time: 0.0066 seconds
     X           :
 [[9.28780151e-04 3.20003747e-03 1.84525204e-04 2.30950791e-03
   1.76788626e-03 8.30363418e-04 6.96157029e-04 3.83495290e-03
