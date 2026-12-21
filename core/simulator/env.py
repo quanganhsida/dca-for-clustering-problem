@@ -5,12 +5,10 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 
 class Environment:
-    """
-    Environment for a clustering instance:
-    dataset A = {a1, ..., a^m} in R^n, to be split into k clusters.
-
-    Each instance must contain: name, k, A, labels (real dataset only)
-    """
+#     Environment for a clustering instance:
+#     dataset A = {a1, ..., a^m} in R^n, to be split into k clusters.
+#
+#     Each instance must contain: name, k, A, labels (real dataset only)
 
     def __init__(self, instance_path: str):
         self.instance_path = Path(instance_path)
