@@ -5,7 +5,7 @@ from pathlib import Path
 from simulator import Environment
 from util import get_compare_args
 
-SOLVERS = ["kmeans", "dca1", "dca2"]
+SOLVERS = ["kmeans", "dca1", "dca2", "adca1", "adca2"]
 
 def load_solution(solution_dir, name, solver, seed):
     path = Path(solution_dir) / name / f"{name}_{solver}_seed{seed}.json"

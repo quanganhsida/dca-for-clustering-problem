@@ -5,8 +5,8 @@ import matplotlib.pyplot as plt
 
 from util import get_plot_table_args
 
-SOLVERS = ["kmeans", "dca1", "dca2"]
-LABELS = {"kmeans": "K-means", "dca1": "DCA1", "dca2": "DCA2"}
+SOLVERS = ["kmeans", "dca1", "dca2", "adca1", "adca2"]
+LABELS = {"kmeans": "K-means", "dca1": "DCA1", "dca2": "DCA2", "adca1": "ADCA1", "adca2": "ADCA2"}
 
 def load_table(table_csv):
     path = Path(table_csv)
@@ -29,7 +29,7 @@ def format_cell(key, value):
 
 def plot_table(rows, output_path):
 #     Table in the style of Table 2 of the paper:
-#     Data, m, n, k, then Iter, CPU, Objval, PMO of K-means, DCA1 and DCA2.
+#     Data, m, n, k, then Iter, CPU, Objval, PMO of K-means, DCA1, DCA2, ADCA1, ADCA2.
 
     plt.rcParams["font.family"] = "STIXGeneral"
     plt.rcParams["mathtext.fontset"] = "stix"
@@ -75,7 +75,7 @@ def plot_table(rows, output_path):
         ax.plot([x0, x1], [y, y], color="black", linewidth=lw)
 
 #     names = ", ".join(row["data"].upper() for row in rows)
-    caption = r"$\bf{Table:}$  The performance of $\bf{DCA1}$ and $\bf{DCA2}$ and $\bf{K}$-$\bf{means}$"
+    caption = r"$\bf{Table:}$  The performance of $\bf{DCA1}$, $\bf{DCA2}$, $\bf{ADCA1}$, $\bf{ADCA2}$ and $\bf{K}$-$\bf{means}$"
     ax.text(margin, y_caption, caption, ha="left", va="baseline", fontsize=9)
     rule(margin, width - margin, y_top, 0.8)
 
