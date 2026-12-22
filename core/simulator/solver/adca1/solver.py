@@ -35,7 +35,7 @@ def solve_adca1(env, seed, epsilon, q_adca):
         Z = X + ((t - 1) / t_next) * (X - X_prev)
 
 #         V^p = Z^p if F(Z^p) <= max_{t=max{0,p-q},...,p} F(X^t) else V^p = X^p
-        if env.objective(Z) <= max(history[-(q_adca+1):]):
+        if env.objective(Z) <= max(history[max(0, p-q_adca): p+1]):
             V = Z
         else:
             V = X
@@ -58,7 +58,7 @@ def solve_adca1(env, seed, epsilon, q_adca):
     running_time = perf_counter() - start_time
 
 
-    print("[SOLUTION] ADCA")
+    print("[SOLUTION] ADCA1")
     print(f"    q_adca      : {q_adca}")
     print(f"    Iter        : {p}")
     print(f"    Objective F : {F}")
@@ -67,7 +67,7 @@ def solve_adca1(env, seed, epsilon, q_adca):
 
     return {
         "instance": env.name,
-        "solver": "adca",
+        "solver": "adca1",
         "seed": seed,
         "epsilon": epsilon,
         "q_adca": q_adca,
