@@ -1,1 +1,1 @@
-from .solver import solve_adca
+from .solver import solve_adca1

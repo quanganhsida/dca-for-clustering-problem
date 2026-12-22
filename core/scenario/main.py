@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from simulator import Environment, solve_adca, solve_dca1, solve_dca2, solve_kmeans
+from simulator import Environment, solve_adca1, solve_dca1, solve_dca2, solve_kmeans
 
 def save_solution(result, solution_dir):
     name = result["instance"]
@@ -30,7 +30,7 @@ def main(args):
     elif args.solver == "dca2":
         result = solve_dca2(env, args.seed, args.epsilon, args.q)
     elif args.solver == "adca":
-        result = solve_adca(env, args.seed, args.epsilon, args.q_adca)
+        result = solve_adca1(env, args.seed, args.epsilon, args.q_adca)
     else:
         raise ValueError(f"Unknown solver: {args.solver}")
 
