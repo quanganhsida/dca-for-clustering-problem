@@ -23,7 +23,7 @@ def solve_adca(env, seed, epsilon, q):
     X_prev = X.copy()
     F = env.objective(X)
     history = [F]
-    t = 1
+    t = 1.0
     p = 0
 
     start_time = perf_counter()
@@ -51,7 +51,7 @@ def solve_adca(env, seed, epsilon, q):
             or abs(F_next - F) <= epsilon * (abs(F) + 1)
         )
 
-        X, F = X_next, F_next
+        X_prev, X, F, t = X, X_next, F_next, t_next
         if stop:
             break
 
