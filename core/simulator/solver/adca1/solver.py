@@ -16,7 +16,7 @@ def dca_step(env, X):
     np.add.at(G, j, X[j] - env.A) # row j(i) of G accumulates X_{j(i)} - a^i
     return X - G / env.m
 
-def solve_adca(env, seed, epsilon, q):
+def solve_adca1(env, seed, epsilon, q_adca):
 #     y^k in dH(v^k)
 #     x^(k+1) = argmin G(x) - <y^k, x>
     X = init_X(env, seed)
@@ -35,7 +35,7 @@ def solve_adca(env, seed, epsilon, q):
         Z = X + ((t - 1) / t_next) * (X - X_prev)
 
 #         V^p = Z^p if F(Z^p) <= max_{t=max{0,p-q},...,p} F(X^t) else V^p = X^p
-        if env.objective(Z) <= max(history[-(q+1):]):
+        if env.objective(Z) <= max(history[-(q_adca+1):]):
             V = Z
         else:
             V = X
@@ -59,7 +59,7 @@ def solve_adca(env, seed, epsilon, q):
 
 
     print("[SOLUTION] ADCA")
-    print(f"    q           : {q}")
+    print(f"    q_adca      : {q_adca}")
     print(f"    Iter        : {p}")
     print(f"    Objective F : {F}")
     print(f"    Running time: {running_time:.4f} seconds")
@@ -70,7 +70,7 @@ def solve_adca(env, seed, epsilon, q):
         "solver": "adca",
         "seed": seed,
         "epsilon": epsilon,
-        "q": q,
+        "q_adca": q_adca,
         "iter": p,
         "objective": float(F),
         "running_time": running_time,
