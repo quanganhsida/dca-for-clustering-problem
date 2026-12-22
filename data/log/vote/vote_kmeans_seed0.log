@@ -8,7 +8,7 @@
 [SOLUTION] K-means
     Iter         : 6
     objective F  : 0.09983285740123995
-    running_time : 0.0039 seconds
+    running_time : 0.0036 seconds
     X            :
 [[9.46406862e-04 3.18486130e-03 1.82244403e-04 2.30567289e-03
   1.77688293e-03 8.20099814e-04 7.34270855e-04 3.78980116e-03
