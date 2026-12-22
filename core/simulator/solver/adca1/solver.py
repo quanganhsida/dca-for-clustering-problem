@@ -22,7 +22,7 @@ def solve_adca1(env, seed, epsilon, q_adca):
     X = init_X(env, seed)
     X_prev = X.copy()
     F = env.objective(X)
-    history = [F]
+    history = [F]   # history[t] = F(X^t)
     t = 1.0
     p = 0
 
