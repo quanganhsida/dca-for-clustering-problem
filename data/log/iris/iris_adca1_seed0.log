@@ -1,0 +1,16 @@
+[INFO] Instance loaded
+    name     : iris
+    m        : 150
+    n        : 4
+    k        : 3
+    solver   : adca1
+[SOLUTION] ADCA1
+    q_adca      : 5
+    Iter        : 21
+    Objective F : 78.85586318262898
+    Running time: 0.0058 seconds
+    X           :
+[[5.00622652 3.42803058 1.46255551 0.24619507]
+ [5.88374206 2.74100933 4.38866151 1.43451463]
+ [6.85238093 3.07652291 5.71452879 2.05504544]]
+[OK] Solution saved to: ../data/solution/iris/iris_adca1_seed0.json
